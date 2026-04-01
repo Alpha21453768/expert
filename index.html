@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Message TRÈS important</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background: radial-gradient(circle, #222, #000);
+    color: white;
+    overflow: hidden;
+}
+
+/* TITRE */
+h1 {
+    margin-top: 80px;
+    color: #ff2e2e;
+    text-shadow: 0 0 10px red;
+    animation: float 2s infinite alternate;
+}
+
+/* TEXTE */
+p {
+    color: #ccc;
+}
+
+/* BOUTON */
+button {
+    padding: 15px;
+    font-size: 18px;
+    background: linear-gradient(45deg, red, black);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.15) rotate(3deg);
+}
+
+/* MESSAGE FINAL */
+#joke {
+    display: none;
+    font-size: 35px;
+    margin-top: 30px;
+    animation: explode 0.8s ease;
+}
+
+/* ANIMATIONS */
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-10px); }
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity:0; }
+    100% { transform: scale(1.3); opacity:1; }
+}
+
+/* POISSONS */
+.fish {
+    position: absolute;
+    font-size: 40px;
+    animation: swim linear infinite;
+}
+
+@keyframes swim {
+    from { transform: translateX(-10vw); }
+    to { transform: translateX(110vw); }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>⚠️ J’ai un truc IMPORTANT à te dire...</h1>
+<p id="text">Mais normalement... je dois pas te le dire 😰</p>
+
+<button onclick="nextStep()" id="btn">
+    cliquer (mais vraiment pas sûr…)
+</button>
+
+<p id="joke">🐟 POISSON D'AVRIL !!! 🐟</p>
+
+<script>
+let step = 0;
+
+function nextStep() {
+    let text = document.getElementById("text");
+    let btn = document.getElementById("btn");
+
+    step++;
+
+    if(step === 1){
+        text.innerHTML = "T'es sûr de toi ? 😳";
+    }
+    else if(step === 2){
+        text.innerHTML = "Genre vraiment sûr ? 😬";
+        btn.innerHTML = "je continue...";
+    }
+    else if(step === 3){
+        text.innerHTML = "Ok… tu l’auras voulu 😈";
+        document.body.style.background = "black";
+    }
+    else if(step === 4){
+        reveal();
+    }
+}
+
+function reveal(){
+    document.getElementById("joke").style.display = "block";
+
+    // effet goofy
+    document.body.style.animation = "shake 0.3s 5";
+
+    // spawn plein de poissons 🐟
+    for(let i=0;i<20;i++){
+        let fish = document.createElement("div");
+        fish.className = "fish";
+        fish.innerHTML = "🐟";
+        fish.style.top = Math.random()*100 + "%";
+        fish.style.animationDuration = (5 + Math.random()*5) + "s";
+        document.body.appendChild(fish);
+    }
+}
+
+// animation tremblement
+let style = document.createElement('style');
+style.innerHTML = `
+@keyframes shake {
+    0% { transform: translate(3px, 3px); }
+    25% { transform: translate(-3px, -3px); }
+    50% { transform: translate(3px, -3px); }
+    75% { transform: translate(-3px, 3px); }
+    100% { transform: translate(0, 0); }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
